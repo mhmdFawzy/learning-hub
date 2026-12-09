@@ -2,19 +2,52 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Working with the OpenAI API – Study Notes</title>
-<style>
-  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
-  li { margin: .5rem 0; } .todo { color: #889; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Hub – FDE roadmap</title>
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<h1>Working with the OpenAI API</h1>
-<p>DataCamp course, study notes per chapter.</p>
-<ol>
-  <li><a href="ch1-intro-to-openai-api.html">Introduction to the OpenAI API</a></li>
-  <li class="todo">Prompting OpenAI Models (coming)</li>
-  <li class="todo">Building Conversations with the OpenAI API (coming)</li>
-</ol>
+<h1>Learning Hub</h1>
+<p class="sub">Spine: the free <a id="roadmap-link" href="#">FDE roadmap</a>.
+  Tick a step when you could explain it to a customer tomorrow. · <a href="flashcards.html">Flashcards</a></p>
+<p class="status" id="progress"></p>
+<div id="steps"></div>
+
+<script src="assets/data.js"></script>
+<script>
+  // Progress (done steps) is saved in localStorage.
+  const KEY = 'hub-done-steps';
+  const done = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
+  document.getElementById('roadmap-link').href = ROADMAP;
+
+  const link = (x, cls) => `<li><a href="${x.u}" ${x.u.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${x.t}</a></li>`;
+  const list = (items) => items.length ? `<ul>${items.map(link).join('')}</ul>` : '';
+
+  function render() {
+    document.getElementById('progress').textContent = `${done.size} of ${STEPS.length} steps done`;
+    document.getElementById('steps').innerHTML = STEPS.map(s => `
+      <section>
+        <h2><label><input type="checkbox" data-n="${s.n}" ${done.has(s.n) ? 'checked' : ''}>
+          Step ${s.n}: ${s.title}</label> <span class="muted">· ${s.phase}</span></h2>
+        <div class="must">
+          <b>Must</b>
+          ${s.must.length ? list(s.must) : '<p class="muted">Not picked yet. Choose up to 3 when you reach this step.</p>'}
+          ${s.notes ? '<b>My notes</b>' + list(s.notes) : ''}
+        </div>
+        <details><summary>Additional</summary>
+          <ul><li><a href="${ROADMAP}#${s.anchor}" target="_blank" rel="noopener">All roadmap links for this step</a></li></ul>
+          ${list(s.more)}
+        </details>
+      </section>`).join('');
+  }
+
+  document.getElementById('steps').addEventListener('change', e => {
+    const n = Number(e.target.dataset.n);
+    e.target.checked ? done.add(n) : done.delete(n);
+    localStorage.setItem(KEY, JSON.stringify([...done]));
+    render();
+  });
+  render();
+</script>
 </body>
 </html>
