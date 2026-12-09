@@ -1,12 +1,14 @@
 // Hub data. Plain JS (not JSON) so index.html works when opened by double-click.
 // STEPS: roadmap order. must = max 3 links to read now, [] until you reach that step.
+// A must item can carry its own notes: { t, u, notes: ['one point', 'another'] }.
 // COURSES: each sits under one roadmap step. notes = what I learned, written here in code.
 //   Backticks in a note render as <code>. Add notes by editing the course's notes array.
 const ROADMAP = 'https://github.com/amitshekhariitbhu/forward-deployed-engineer-roadmap';
 
 const STEPS = [
   { n: 0, phase: 'Discover', title: 'Must know', anchor: 'step-0-must-know',
-    must: [{ t: 'AI Engineering Explained: LLM, RAG, MCP, Agent, Fine-Tuning, Quantization (video)', u: 'https://www.youtube.com/watch?v=lnfWvX66FUk' }] },
+    must: [{ t: 'AI Engineering Explained: LLM, RAG, MCP, Agent, Fine-Tuning, Quantization (video)', u: 'https://www.youtube.com/watch?v=lnfWvX66FUk',
+           notes: [] /* add what the video taught you, one string per point */ }] },
   { n: 1, phase: 'Learn the toolbox', title: 'AI and ML essentials', anchor: 'step-1-ai-and-machine-learning-essentials',
     must: [{ t: 'What is Machine Learning?', u: 'https://outcomeschool.com/blog/machine-learning' }] },
   { n: 2, phase: 'Learn the toolbox', title: 'How LLMs work', anchor: 'step-2-how-llms-work',

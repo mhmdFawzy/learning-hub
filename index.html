@@ -61,7 +61,8 @@ response.choices[0].message.content</code></pre>
   function stepHtml(s) {
     const courses = COURSES.filter(c => c.step === s.n);
     const must = s.must.length
-      ? `<ul>${s.must.map(x => `<li><a href="${x.u}"${ext(x.u)}>${esc(x.t)}</a></li>`).join('')}</ul>`
+      ? `<ul>${s.must.map(x => `<li><a href="${x.u}"${ext(x.u)}>${esc(x.t)}</a>
+          ${x.notes && x.notes.length ? `<ul>${x.notes.map(n => `<li>${md(n)}</li>`).join('')}</ul>` : '<span class="muted"> · no notes yet</span>'}</li>`).join('')}</ul>`
       : '<p class="muted" style="margin:0">Not picked yet. Choose up to 3 links when I reach this step.</p>';
     return `<div class="step ${done.has(s.n) ? 'done' : ''}">
       <div class="num">${String(s.n).padStart(2, '0')}</div>
