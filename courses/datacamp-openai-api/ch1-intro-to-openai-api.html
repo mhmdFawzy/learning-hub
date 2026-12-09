@@ -3,115 +3,83 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ch 1 – Introduction to the OpenAI API</title>
+<title>Notes: first calls to the OpenAI API</title>
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
 
-<h1>Chapter 1: Introduction to the OpenAI API</h1>
-<p class="sub">Course: Working with the OpenAI API (DataCamp) · <a href="../../index.html">← hub</a></p>
+<h1>First calls to the OpenAI API</h1>
+<p class="sub">My own notes while learning · <a href="../../index.html">← hub</a></p>
 
 <section>
-  <h2>Exercise map</h2>
-  <table>
-    <tr><th>#</th><th>Exercise</th><th>Type</th></tr>
-    <tr><td>1</td><td>What is the OpenAI API?</td><td>Quiz</td></tr>
-    <tr><td>2</td><td>Applications built on the OpenAI API</td><td>Quiz</td></tr>
-    <tr><td>3</td><td>Your first OpenAI API request!</td><td>Code</td></tr>
-    <tr><td><b>4</b></td><td><b>Making requests to the OpenAI API</b> (video, you are here)</td><td>Video</td></tr>
-    <tr><td>5</td><td>Building an OpenAI API request</td><td>Code</td></tr>
-    <tr><td>6</td><td>Specifying an OpenAI model</td><td>Code</td></tr>
-    <tr><td>7</td><td>Digging into the response</td><td>Code</td></tr>
-  </table>
+  <h2>1. Endpoints: one address per service</h2>
+  <p>An API exposes many services. Each one has its own address, called an <b>endpoint</b>.
+     Text chat is one endpoint. Images or audio are others.</p>
+  <p class="analogy"><b>My picture:</b> a food court. Every stall sells one thing.
+     You walk to the stall that sells what you want.</p>
 </section>
 
 <section>
-  <h2>1. Endpoints</h2>
-  <p>An <b>endpoint</b> is a URL where one kind of service lives. Different models and services use different endpoints.</p>
-  <p class="analogy"><b>Analogy:</b> a hospital. Each department has its own door. You pick the door that matches the treatment you need.</p>
+  <h2>2. API key: your pass</h2>
+  <p>The server needs to know who is calling, and who to bill. You send a secret string, the <b>API key</b>, with every request.</p>
+  <p class="tip"><b>Rule:</b> a key is like a password. Do not paste it in code you commit or share.
+     Read it from an environment variable.</p>
 </section>
 
 <section>
-  <h2>2. Authentication</h2>
-  <p>Most endpoints need a unique <b>API key</b> (a long secret string). It proves who you are.</p>
-  <ul>
-    <li>In this course the key is pre-filled. You do not need one.</li>
-    <li>For your own projects: create an OpenAI account, open the API keys page, create a new secret key.</li>
-  </ul>
-  <p class="tip"><b>Warning:</b> never paste a real key into code you share or commit. Load it from an environment variable.</p>
+  <h2>3. Money</h2>
+  <p>Calls cost money. The bill grows with the <b>model you pick</b> (bigger is dearer) and with the
+     <b>amount of text</b> you send and receive. Check the provider's pricing page before a big loop.</p>
 </section>
 
 <section>
-  <h2>3. Costs</h2>
-  <p>Usage is billed. Cost depends on <b>which model</b> you call and the <b>size of input and output</b> (tokens). The course exercises are set up so you pay nothing.</p>
-</section>
-
-<section>
-  <h2>4. Your first request</h2>
-<pre><span class="c"># Import the client class from OpenAI's Python library</span>
+  <h2>4. A first call, line by line</h2>
+<pre>import os
 from openai import OpenAI
 
-<span class="c"># The client holds your config (key, base URL). One client, many requests.</span>
-<span class="c"># In the course the key is filled in for you.</span>
-client = OpenAI(api_key="&lt;YOUR_API_KEY&gt;")
+<span class="c"># 1. Build a client. It remembers the key and the server address.</span>
+client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
 
-<span class="c"># Call the chat completions endpoint with .create()</span>
+<span class="c"># 2. Send a chat request. The model name here is only an example.</span>
 response = client.chat.completions.create(
-    model="gpt-4o-mini",            <span class="c"># which model answers (check the exercise for the exact name)</span>
-    messages=[                      <span class="c"># the conversation so far: a LIST of dicts</span>
-        {
-            "role": "user",         <span class="c"># "user" = you, prompting the model</span>
-            "content": "Define the OpenAI API."   <span class="c"># the prompt text</span>
-        }
-    ]
+    model="gpt-4o-mini",
+    messages=[
+        {"role": "user", "content": "Suggest a name for a coffee shop."},
+    ],
 )
 
-print(response)                     <span class="c"># prints the full ChatCompletion object</span>
+<span class="c"># 3. Pull the text out of the reply (see next section).</span>
+print(response.choices[0].message.content)
 </pre>
-  <p>Roles (<code>system</code>, <code>assistant</code>) come in Chapter 3. For now only <code>user</code>.</p>
+  <ul>
+    <li><code>messages</code> is a list. Each item is a dict with a <code>role</code> and some <code>content</code>.</li>
+    <li>For now I only use the role <code>user</code>, meaning "me asking".</li>
+  </ul>
 </section>
 
 <section>
-  <h2>5. Reading the response</h2>
-  <p>The response is a <code>ChatCompletion</code> object. It has attributes: <code>id</code>, <code>choices</code>, <code>created</code>, <code>model</code>, and more. The answer is buried inside. Dig one attribute at a time:</p>
-<pre>response.choices
-<span class="c"># → a LIST with one Choice (note the [ ] brackets)</span>
-
-response.choices[0]
-<span class="c"># → one Choice object, with its own attributes</span>
-
-response.choices[0].message
-<span class="c"># → a ChatCompletionMessage object</span>
-
-response.choices[0].message.content
-<span class="c"># → the answer as a plain string. Done.</span>
+  <h2>5. Finding the text in the reply</h2>
+  <p><code>print(response)</code> shows a big object. The words I want are nested. I go down one level at a time:</p>
+<pre>response                              <span class="c"># whole reply object</span>
+response.choices                      <span class="c"># list of possible answers</span>
+response.choices[0]                   <span class="c"># the first answer</span>
+response.choices[0].message           <span class="c"># the message part of it</span>
+response.choices[0].message.content   <span class="c"># plain string: the text</span>
 </pre>
-  <p class="analogy"><b>Analogy:</b> a parcel in boxes. <code>response</code> is the outer box, <code>choices</code> a shelf of boxes, <code>[0]</code> the first box, <code>.message</code> an envelope, <code>.content</code> the letter.</p>
+  <p class="analogy"><b>My picture:</b> a file path. <code>reply / answers / first / message / text</code>.
+     Each dot is one folder deeper.</p>
   <details>
-    <summary>Why is <code>choices</code> a list?</summary>
-    The API can return several alternative answers for one prompt. By default there is one, so you use <code>[0]</code>.
+    <summary>Why a list at <code>choices</code>?</summary>
+    The API is able to give several different answers to one prompt. A normal call asks for one, so I take index 0.
   </details>
 </section>
 
 <section>
-  <h2>6. Cheat sheet</h2>
-<pre>from openai import OpenAI
-client = OpenAI(api_key="...")
-
-response = client.chat.completions.create(
-    model="...",
-    messages=[{"role": "user", "content": "..."}]
-)
-text = response.choices[0].message.content
-</pre>
-</section>
-
-<section>
-  <h2>7. Check yourself</h2>
-  <details><summary>Which method sends a chat request?</summary><code>client.chat.completions.create()</code></details>
-  <details><summary>Type of the <code>messages</code> argument?</summary>A list of dictionaries, each with <code>role</code> and <code>content</code>.</details>
-  <details><summary>Path to the answer text?</summary><code>response.choices[0].message.content</code></details>
-  <details><summary>What does the cost depend on?</summary>The model chosen and the input and output size.</details>
+  <h2>6. Quick self-test</h2>
+  <details><summary>Which call sends a chat request?</summary><code>client.chat.completions.create(...)</code></details>
+  <details><summary>What goes in <code>messages</code>?</summary>A list of dicts with <code>role</code> and <code>content</code>.</details>
+  <details><summary>Where is the reply text?</summary><code>response.choices[0].message.content</code></details>
+  <details><summary>Two things that raise the bill?</summary>A bigger model, and more text in or out.</details>
 </section>
 
 <section>
