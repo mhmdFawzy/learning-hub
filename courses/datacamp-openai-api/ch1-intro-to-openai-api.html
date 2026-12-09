@@ -4,25 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ch 1 – Introduction to the OpenAI API</title>
-<style>
-  body { font-family: system-ui, sans-serif; max-width: 820px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #1d2330; }
-  h1 { margin-bottom: .2rem; } .sub { color: #667; margin-top: 0; }
-  section { border: 1px solid #dde2ea; border-radius: 10px; padding: 1rem 1.25rem; margin: 1.25rem 0; }
-  h2 { margin-top: 0; font-size: 1.15rem; }
-  .analogy { background: #eef6ff; border-left: 4px solid #3b82f6; padding: .6rem .9rem; border-radius: 4px; }
-  .tip { background: #fff8e6; border-left: 4px solid #f59e0b; padding: .6rem .9rem; border-radius: 4px; }
-  pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: .9rem; }
-  .c { color: #94a3b8; } /* code comment colour */
-  .status { font-size: .8rem; color: #667; }
-  table { border-collapse: collapse; width: 100%; } td, th { border: 1px solid #dde2ea; padding: .4rem .6rem; text-align: left; }
-  details { margin-top: .5rem; } summary { cursor: pointer; font-weight: 600; }
-  #notes { width: 100%; min-height: 6rem; font: inherit; padding: .5rem; }
-</style>
+<link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
 
 <h1>Chapter 1: Introduction to the OpenAI API</h1>
-<p class="sub">Course: Working with the OpenAI API (DataCamp) · <a href="index.html">← all chapters</a></p>
+<p class="sub">Course: Working with the OpenAI API (DataCamp) · <a href="../../index.html">← hub</a></p>
 
 <section>
   <h2>Exercise map</h2>
@@ -129,19 +116,10 @@ text = response.choices[0].message.content
 
 <section>
   <h2>My notes</h2>
-  <textarea id="notes" placeholder="Write your own notes here (saved in this browser)"></textarea>
+  <textarea id="notes" data-key="datacamp-ch1" placeholder="Write your own notes here (saved in this browser)"></textarea>
   <div class="status" id="status"></div>
 </section>
 
-<script>
-  // Save notes in localStorage so they survive a page reload.
-  const box = document.getElementById('notes');
-  const key = 'openai-course-ch1-notes';
-  box.value = localStorage.getItem(key) || '';
-  box.addEventListener('input', () => {
-    localStorage.setItem(key, box.value);
-    document.getElementById('status').textContent = 'Saved';
-  });
-</script>
+<script src="../../assets/notes.js"></script>
 </body>
 </html>

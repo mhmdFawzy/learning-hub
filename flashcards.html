@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcards</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<h1>Flashcards</h1>
+<p class="sub"><a href="index.html">← hub</a> · Try first. Hint if stuck. Answer last.</p>
+
+<label>Deck <select id="deck"></select></label>
+<p class="status" id="stats"></p>
+
+<section id="card" hidden>
+  <h2 id="q"></h2>
+  <textarea id="attempt" rows="2" style="width:100%" placeholder="Type your answer from memory"></textarea>
+  <p>
+    <button id="hintBtn">Hint</button>
+    <button id="showBtn">Show answer</button>
+  </p>
+  <p class="tip" id="hint" hidden></p>
+  <div id="answer" hidden>
+    <pre id="a"></pre>
+    <button id="gotBtn">I got it</button>
+    <button id="missBtn">Missed it</button>
+  </div>
+</section>
+<p id="empty" class="muted" hidden>Nothing due. Come back later.</p>
+
+<script>const DECKS = {};</script>
+<script src="decks/datacamp-openai-api.js"></script>
+<script src="assets/cards.js"></script>
+</body>
+</html>
