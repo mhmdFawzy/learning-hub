@@ -4,14 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Notes: first calls to the OpenAI API</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
+<div class="wrap" style="max-width:760px">
+<header class="top"><a class="brand" href="../../index.html">← FDE / LEARNING HUB</a><nav><button id="theme" type="button" aria-label="Switch light or dark theme">Theme</button></nav></header>
 
 <h1>First calls to the OpenAI API</h1>
-<p class="sub">My own notes while learning · <a href="../../index.html">← hub</a></p>
+<p class="muted">My own notes while learning.</p>
 
-<section>
+<section class="card" style="margin-top:16px">
   <h2>1. Endpoints: one address per service</h2>
   <p>An API exposes many services. Each one has its own address, called an <b>endpoint</b>.
      Text chat is one endpoint. Images or audio are others.</p>
@@ -19,20 +24,20 @@
      You walk to the stall that sells what you want.</p>
 </section>
 
-<section>
+<section class="card" style="margin-top:16px">
   <h2>2. API key: your pass</h2>
   <p>The server needs to know who is calling, and who to bill. You send a secret string, the <b>API key</b>, with every request.</p>
   <p class="tip"><b>Rule:</b> a key is like a password. Do not paste it in code you commit or share.
      Read it from an environment variable.</p>
 </section>
 
-<section>
+<section class="card" style="margin-top:16px">
   <h2>3. Money</h2>
   <p>Calls cost money. The bill grows with the <b>model you pick</b> (bigger is dearer) and with the
      <b>amount of text</b> you send and receive. Check the provider's pricing page before a big loop.</p>
 </section>
 
-<section>
+<section class="card" style="margin-top:16px">
   <h2>4. A first call, line by line</h2>
 <pre>import os
 from openai import OpenAI
@@ -57,7 +62,7 @@ print(response.choices[0].message.content)
   </ul>
 </section>
 
-<section>
+<section class="card" style="margin-top:16px">
   <h2>5. Finding the text in the reply</h2>
   <p><code>print(response)</code> shows a big object. The words I want are nested. I go down one level at a time:</p>
 <pre>response                              <span class="c"># whole reply object</span>
@@ -74,7 +79,7 @@ response.choices[0].message.content   <span class="c"># plain string: the text</
   </details>
 </section>
 
-<section>
+<section class="card" style="margin-top:16px">
   <h2>6. Quick self-test</h2>
   <details><summary>Which call sends a chat request?</summary><code>client.chat.completions.create(...)</code></details>
   <details><summary>What goes in <code>messages</code>?</summary>A list of dicts with <code>role</code> and <code>content</code>.</details>
@@ -82,12 +87,8 @@ response.choices[0].message.content   <span class="c"># plain string: the text</
   <details><summary>Two things that raise the bill?</summary>A bigger model, and more text in or out.</details>
 </section>
 
-<section>
-  <h2>My notes</h2>
-  <textarea id="notes" data-key="datacamp-ch1" placeholder="Write your own notes here (saved in this browser)"></textarea>
-  <div class="status" id="status"></div>
-</section>
 
-<script src="../../assets/notes.js"></script>
+</div>
+<script src="../../assets/theme.js"></script>
 </body>
 </html>

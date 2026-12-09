@@ -3,34 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flashcards</title>
+<title>FDE Flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<h1>Flashcards</h1>
-<p class="sub"><a href="index.html">← hub</a> · Try first. Hint if stuck. Answer last.</p>
+<div class="wrap" style="max-width:720px">
+  <header class="top">
+    <a class="brand" href="index.html">← FDE / LEARNING HUB</a>
+    <nav><button id="theme" type="button" aria-label="Switch light or dark theme">Theme</button></nav>
+  </header>
 
-<label>Deck <select id="deck"></select></label>
-<p class="status" id="stats"></p>
+  <h1>Flashcards</h1>
+  <p class="muted">Try the answer first. Ask for the hint if you are stuck. Reveal the answer last.</p>
 
-<section id="card" hidden>
-  <h2 id="q"></h2>
-  <textarea id="attempt" rows="2" style="width:100%" placeholder="Type your answer from memory"></textarea>
-  <p>
-    <button id="hintBtn">Hint</button>
-    <button id="showBtn">Show answer</button>
-  </p>
-  <p class="tip" id="hint" hidden></p>
-  <div id="answer" hidden>
-    <pre id="a"></pre>
-    <button id="gotBtn">I got it</button>
-    <button id="missBtn">Missed it</button>
+  <div class="stack">
+    <label for="deck" class="label">Deck</label>
+    <select id="deck"></select>
+    <p class="mono muted" id="stats"></p>
+
+    <section class="card stack" id="card" hidden>
+      <h2 id="q"></h2>
+      <label for="attempt" class="label">Your answer</label>
+      <textarea id="attempt" rows="2" placeholder="Type it from memory"></textarea>
+      <div><button id="hintBtn" type="button">Hint</button> <button id="showBtn" type="button" class="primary">Show answer</button></div>
+      <p class="tip" id="hint" hidden></p>
+      <div id="answer" class="stack" hidden>
+        <pre id="a"></pre>
+        <div><button id="gotBtn" type="button">I got it</button> <button id="missBtn" type="button">Missed it</button></div>
+      </div>
+    </section>
+    <p id="empty" class="muted" hidden>Nothing due. Come back later.</p>
   </div>
-</section>
-<p id="empty" class="muted" hidden>Nothing due. Come back later.</p>
+</div>
 
 <script>const DECKS = {};</script>
 <script src="decks/datacamp-openai-api.js"></script>
+<script src="assets/theme.js"></script>
 <script src="assets/cards.js"></script>
 </body>
 </html>
