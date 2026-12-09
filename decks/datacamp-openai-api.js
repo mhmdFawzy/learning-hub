@@ -1,9 +1,9 @@
-// Deck: DataCamp "Working with the OpenAI API", ch 1 (through exercise 4).
+// Deck: first OpenAI API calls (my own wording).
 // Card: q = question, hint = nudge (shown first), a = answer (hidden until you try).
 DECKS['datacamp-openai-api'] = {
   title: 'OpenAI API ch 1', step: 4,
   cards: [
-    { q: 'What is an API endpoint?', hint: 'Hospital doors: one per department.', a: 'A URL where one kind of service lives. Different models and services use different endpoints.' },
+    { q: 'What is an API endpoint?', hint: 'Food court: one stall per kind of food.', a: 'A URL where one kind of service lives. Different models and services use different endpoints.' },
     { q: 'How do you prove who you are to the API?', hint: 'A long secret string.', a: 'An API key. Load it from an environment variable, never commit it.' },
     { q: 'What decides the cost of a request?', hint: 'Two things: which and how big.', a: 'The model you choose, and the size of the input and output.' },
     { q: 'Write the import for the client class.', hint: 'Same name as the company.', a: 'from openai import OpenAI' },
