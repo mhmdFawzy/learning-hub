@@ -3,45 +3,95 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Learning Hub – FDE roadmap</title>
+<title>FDE Learning Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<h1>Learning Hub</h1>
-<p class="sub">Spine: the free <a id="roadmap-link" href="#">FDE roadmap</a>.
-  Tick a step when you could explain it to a customer tomorrow. · <a href="flashcards.html">Flashcards</a></p>
-<p class="status" id="progress"></p>
-<div id="steps"></div>
+<div class="wrap">
+  <header class="top">
+    <span class="brand">FDE / LEARNING HUB</span>
+    <nav>
+      <a class="btn" href="flashcards.html">Flashcards</a>
+      <button id="theme" type="button" aria-label="Switch light or dark theme">Theme</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Learn to build with LLM APIs, one roadmap step at a time.</h1>
+    <p>Follows the free <a id="roadmap-link" href="#">Forward Deployed Engineer roadmap</a>.
+       Courses sit under the step they teach, with my notes written beneath each one.</p>
+    <pre><code><span class="c"># where the answer hides in an API reply</span>
+response.choices[0].message.content</code></pre>
+    <div class="progress">
+      <span class="mono muted" id="progress-text"></span>
+      <div class="bar" role="progressbar" aria-label="Steps done" id="bar"><i id="fill"></i></div>
+    </div>
+  </section>
+
+  <main id="steps"></main>
+</div>
 
 <script src="assets/data.js"></script>
+<script src="assets/theme.js"></script>
 <script>
-  // Progress (done steps) is saved in localStorage.
+  // Done steps are saved in localStorage. Notes are NOT: they live in assets/data.js.
   const KEY = 'hub-done-steps';
   const done = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
   document.getElementById('roadmap-link').href = ROADMAP;
 
-  const link = (x, cls) => `<li><a href="${x.u}" ${x.u.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${x.t}</a></li>`;
-  const list = (items) => items.length ? `<ul>${items.map(link).join('')}</ul>` : '';
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const md = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>'); // backticks -> <code>
+  const ext = u => u.startsWith('http') ? ' target="_blank" rel="noopener"' : '';
 
-  function render() {
-    document.getElementById('progress').textContent = `${done.size} of ${STEPS.length} steps done`;
-    document.getElementById('steps').innerHTML = STEPS.map(s => `
-      <section>
-        <h2><label><input type="checkbox" data-n="${s.n}" ${done.has(s.n) ? 'checked' : ''}>
-          Step ${s.n}: ${s.title}</label> <span class="muted">· ${s.phase}</span></h2>
-        <div class="must">
-          <b>Must</b>
-          ${s.must.length ? list(s.must) : '<p class="muted">Not picked yet. Choose up to 3 when you reach this step.</p>'}
-          ${s.notes ? '<b>My notes</b>' + list(s.notes) : ''}
-        </div>
+  function courseHtml(c) {
+    const free = c.cost.startsWith('free') ? 'free' : 'paid';
+    return `<article class="course">
+      <h3><a href="${c.url}"${ext(c.url)}>${esc(c.title)}</a>
+        <span class="pill">${esc(c.provider)}</span><span class="pill ${free}">${esc(c.cost)}</span></h3>
+      <p class="muted" style="margin:4px 0 0">${esc(c.status)}${c.page ? ` · <a href="${c.page}">Notes page</a>` : ''}</p>
+      ${c.notes.length
+        ? `<ul>${c.notes.map(n => `<li>${md(n)}</li>`).join('')}</ul>`
+        : '<p class="muted" style="margin:6px 0 0">No notes yet. They get added here as I study.</p>'}
+    </article>`;
+  }
+
+  function stepHtml(s) {
+    const courses = COURSES.filter(c => c.step === s.n);
+    const must = s.must.length
+      ? `<ul>${s.must.map(x => `<li><a href="${x.u}"${ext(x.u)}>${esc(x.t)}</a></li>`).join('')}</ul>`
+      : '<p class="muted" style="margin:0">Not picked yet. Choose up to 3 links when I reach this step.</p>';
+    return `<div class="step ${done.has(s.n) ? 'done' : ''}">
+      <div class="num">${String(s.n).padStart(2, '0')}</div>
+      <div>
+        <div class="step-head"><h2>${esc(s.title)}</h2>
+          <label class="check"><input type="checkbox" data-n="${s.n}" ${done.has(s.n) ? 'checked' : ''}> done</label></div>
+        <div class="block"><p class="label">Must read</p>${must}</div>
+        ${courses.length ? `<div class="block"><p class="label">Courses and my notes</p>${courses.map(courseHtml).join('')}</div>` : ''}
         <details><summary>Additional</summary>
           <ul><li><a href="${ROADMAP}#${s.anchor}" target="_blank" rel="noopener">All roadmap links for this step</a></li></ul>
-          ${list(s.more)}
         </details>
-      </section>`).join('');
+      </div>
+    </div>`;
+  }
+
+  function render() {
+    const pct = Math.round(done.size / STEPS.length * 100);
+    document.getElementById('progress-text').textContent = `${done.size} of ${STEPS.length} steps done`;
+    document.getElementById('fill').style.width = pct + '%';
+    document.getElementById('bar').setAttribute('aria-valuenow', pct);
+    let last = '';
+    document.getElementById('steps').innerHTML = STEPS.map(s => {
+      const head = s.phase !== last ? `<p class="phase">${esc(s.phase)}</p>` : '';
+      last = s.phase;
+      return head + stepHtml(s);
+    }).join('');
   }
 
   document.getElementById('steps').addEventListener('change', e => {
+    if (!e.target.dataset.n) return;
     const n = Number(e.target.dataset.n);
     e.target.checked ? done.add(n) : done.delete(n);
     localStorage.setItem(KEY, JSON.stringify([...done]));
